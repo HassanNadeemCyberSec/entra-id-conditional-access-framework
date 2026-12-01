@@ -1,0 +1,37 @@
+{
+  "_meta": {
+    "license": "P2",
+    "summary": "Risky sign-ins must use MFA",
+    "justification": "Entra ID Protection detects leaked credentials, impossible travel and anonymous IPs; challenge only suspicious sign-ins. Needs P2, so design-only in this lab."
+  },
+  "displayName": "CA005-AllUsers-RiskySignIn-RequireMFA",
+  "state": "enabledForReportingButNotEnforced",
+  "conditions": {
+    "users": {
+      "includeUsers": [
+        "All"
+      ],
+      "excludeGroups": [
+        "{{BreakGlassGroupId}}"
+      ]
+    },
+    "applications": {
+      "includeApplications": [
+        "All"
+      ]
+    },
+    "clientAppTypes": [
+      "all"
+    ],
+    "signInRiskLevels": [
+      "high",
+      "medium"
+    ]
+  },
+  "grantControls": {
+    "operator": "OR",
+    "builtInControls": [
+      "mfa"
+    ]
+  }
+}

@@ -1,0 +1,33 @@
+{
+  "_meta": {
+    "license": "P1",
+    "summary": "All users must use MFA",
+    "justification": "Stops phishing, password spraying and reused passwords; MFA blocks over 99% of account-compromise attacks according to Microsoft."
+  },
+  "displayName": "CA002-AllUsers-RequireMFA",
+  "state": "enabledForReportingButNotEnforced",
+  "conditions": {
+    "users": {
+      "includeUsers": [
+        "All"
+      ],
+      "excludeGroups": [
+        "{{BreakGlassGroupId}}"
+      ]
+    },
+    "applications": {
+      "includeApplications": [
+        "All"
+      ]
+    },
+    "clientAppTypes": [
+      "all"
+    ]
+  },
+  "grantControls": {
+    "operator": "OR",
+    "builtInControls": [
+      "mfa"
+    ]
+  }
+}

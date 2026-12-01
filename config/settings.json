@@ -1,0 +1,9 @@
+{
+  "breakGlassGroupName": "CA-Exclude-EmergencyAccess",
+  "allowedCountriesLocation": {
+    "displayName": "NordGrid-Allowed-Countries",
+    "countries": [
+      "DE"
+    ]
+  }
+}

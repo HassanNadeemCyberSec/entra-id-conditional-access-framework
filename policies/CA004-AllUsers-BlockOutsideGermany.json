@@ -1,0 +1,41 @@
+{
+  "_meta": {
+    "license": "P1",
+    "summary": "Block sign-ins from outside Germany",
+    "justification": "NordGrid operates only in Germany and is critical infrastructure; sign-ins from elsewhere are most likely attackers. Travel needs a time-limited exception."
+  },
+  "displayName": "CA004-AllUsers-BlockOutsideGermany",
+  "state": "enabledForReportingButNotEnforced",
+  "conditions": {
+    "users": {
+      "includeUsers": [
+        "All"
+      ],
+      "excludeGroups": [
+        "{{BreakGlassGroupId}}"
+      ]
+    },
+    "applications": {
+      "includeApplications": [
+        "All"
+      ]
+    },
+    "clientAppTypes": [
+      "all"
+    ],
+    "locations": {
+      "includeLocations": [
+        "All"
+      ],
+      "excludeLocations": [
+        "{{AllowedCountriesLocationId}}"
+      ]
+    }
+  },
+  "grantControls": {
+    "operator": "OR",
+    "builtInControls": [
+      "block"
+    ]
+  }
+}

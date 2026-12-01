@@ -1,0 +1,34 @@
+{
+  "_meta": {
+    "license": "P1",
+    "summary": "Block legacy authentication",
+    "justification": "Legacy protocols cannot do MFA, so attackers use them to bypass CA002."
+  },
+  "displayName": "CA003-AllUsers-BlockLegacyAuth",
+  "state": "enabledForReportingButNotEnforced",
+  "conditions": {
+    "users": {
+      "includeUsers": [
+        "All"
+      ],
+      "excludeGroups": [
+        "{{BreakGlassGroupId}}"
+      ]
+    },
+    "applications": {
+      "includeApplications": [
+        "All"
+      ]
+    },
+    "clientAppTypes": [
+      "exchangeActiveSync",
+      "other"
+    ]
+  },
+  "grantControls": {
+    "operator": "OR",
+    "builtInControls": [
+      "block"
+    ]
+  }
+}
