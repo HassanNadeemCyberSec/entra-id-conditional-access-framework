@@ -57,7 +57,7 @@ Excluded from all: `CA-Exclude-EmergencyAccess`.
 ### CA005: Risky sign-ins must use MFA (design-only)
 - **Risk:** Microsoft Entra ID Protection detects leaked credentials, impossible travel, anonymous IP addresses and unfamiliar sign-in properties.
 - **Why this control:** It adds protection that adapts to each sign-in and challenges only suspicious ones.
-- **Status:** Needs Entra ID P2. The lab has a P1 trial, so this policy is written and validated but not deployed (`-IncludeP2` deploys it once P2 is available).
+- **Status:** Needs Entra ID P2, so it stays design-only even when P1 is available. It is written and validated; `-IncludeP2` deploys it once P2 is licensed.
 
 ### CA006: Admin session lifetime
 - **Risk:** A stolen session cookie from an admin's browser gives an attacker admin access without needing the password or MFA.
@@ -74,6 +74,8 @@ Excluded from all: `CA-Exclude-EmergencyAccess`.
 | 4 | Turn off **Security Defaults** (it cannot run alongside Conditional Access) | Done immediately before step 5 |
 | 5 | Switch policies **on** one at a time: CA003, CA001, CA006, CA002, CA004 | Each verified in the sign-in logs before the next |
 | 6 | Monitor break-glass sign-ins | Any sign-in by `breakglass01` is investigated |
+
+**Lab status:** the lab tenant has no Entra ID P1 licence (the trial could not be activated), so steps 1–6 have not been run. What was done instead: the break-glass account and exclusion group were created in the tenant, and every policy is validated offline by the deploy script (`-ValidateOnly`) and 72 automated tests that run on every push (see the README).
 
 ## 6. Risks and mitigations
 
